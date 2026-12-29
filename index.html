@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genital Pharmacology — Exam Mastery Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand" id="goHomeBtn" role="button" tabindex="0" title="Back to Dashboard">
+      <div class="brand-icon">Rx</div>
+      <div>
+        <h1>Genital Pharm Quest</h1>
+        <span class="brand-sub">34 Exam Essay Q&amp;As • Active Recall</span>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-pill xp-pill" title="Rank & Experience Points">
+        <span class="hud-label" id="rankBadge">Intern</span>
+        <span class="hud-val" id="xpDisplay">0 XP</span>
+      </div>
+      <div class="hud-pill streak-pill" title="Current Correct Streak">
+        <span class="fire-icon">🔥</span>
+        <span class="hud-val" id="streakDisplay">0</span>
+        <span class="combo-tag" id="comboDisplay">1x</span>
+      </div>
+      <div class="hud-pill mastery-pill" title="Overall Exam Mastery">
+        <span>Mastery</span>
+        <span class="hud-val" id="masteryDisplay">0%</span>
+      </div>
+      <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound Effects" aria-label="Toggle Sound">🔊</button>
+      <button class="icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="view active">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="pill-badge">Exam Prep • Q1–Q4, Q9–Q38 (34 Questions)</div>
+          <h2>Memorize every mechanism, dose, and side effect before exam day.</h2>
+          <p>
+            Built word-for-word from your <strong>Genital Pharmacology – Essay Q&amp;A</strong> sheet.
+            Drill with rapid MCQs, exact-number fill-in-the-blanks, active-recall Essay Boss mode, and speed matching.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="quickStartBtn">
+              ⚡ Smart Exam Mix
+            </button>
+            <button class="btn btn-danger-soft btn-lg hidden" id="weakDrillBtn">
+              🎯 Rescue Weak (<span id="weakCount">0</span>)
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats-box">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" width="136" height="136" viewBox="0 0 136 136">
+              <circle class="ring-bg" cx="68" cy="68" r="56" />
+              <circle class="ring-fg" id="masteryRing" cx="68" cy="68" r="56" />
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-sub">Mastered</div>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div><strong id="masteredCount">0</strong><span>/ 34 Mastered</span></div>
+            <div><strong id="bestStreakDisplay">0</strong><span>Best Streak</span></div>
+            <div><strong id="answeredTotalDisplay">0</strong><span>Drills Done</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOPIC FILTER -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3>1. Choose Exam Topic</h3>
+          <span class="muted">Select All Topics or focus on one weak chapter</span>
+        </div>
+        <div class="topic-grid" id="topicSelector"></div>
+      </section>
+
+      <!-- GAME MODES -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3>2. Choose Game Mode</h3>
+          <span class="muted">Mix modes to lock answers into long-term memory</span>
+        </div>
+        <div class="modes-grid">
+          <button class="mode-card" data-mode="mcq">
+            <div class="mode-top">
+              <span class="mode-emoji">⚡</span>
+              <span class="mode-tag">+20 XP</span>
+            </div>
+            <h4>Rapid-Fire MCQ</h4>
+            <p>Spot exact mechanisms, regimens &amp; traps (e.g. Tamoxifen vs Raloxifene, 14d vs 28d).</p>
+          </button>
+
+          <button class="mode-card" data-mode="cloze">
+            <div class="mode-top">
+              <span class="mode-emoji">🧩</span>
+              <span class="mode-tag">+30 XP</span>
+            </div>
+            <h4>Cloze Blanks Drill</h4>
+            <p>Complete exact sheet bullets—nail every dose, receptor, duration &amp; contraindication.</p>
+          </button>
+
+          <button class="mode-card" data-mode="essay">
+            <div class="mode-top">
+              <span class="mode-emoji">✍️</span>
+              <span class="mode-tag">+40 XP</span>
+            </div>
+            <h4>Essay Boss Mode</h4>
+            <p>Real exam simulation: type or recall bullet points and auto-score against the sheet.</p>
+          </button>
+
+          <button class="mode-card" data-mode="match">
+            <div class="mode-top">
+              <span class="mode-emoji">🔗</span>
+              <span class="mode-tag">+35 XP</span>
+            </div>
+            <h4>Match-Up Sprint</h4>
+            <p>60-second arcade pairing of drugs &amp; conditions to their exact high-yield facts.</p>
+          </button>
+
+          <button class="mode-card" data-mode="flashcards">
+            <div class="mode-top">
+              <span class="mode-emoji">🃏</span>
+              <span class="mode-tag">Review</span>
+            </div>
+            <h4>3D Flashcards</h4>
+            <p>Flip through questions with exact PDF bullets and memory hooks.</p>
+          </button>
+
+          <button class="mode-card" data-mode="sheet">
+            <div class="mode-top">
+              <span class="mode-emoji">📋</span>
+              <span class="mode-tag">All 34 Q&amp;As</span>
+            </div>
+            <h4>Master Cheat Sheet</h4>
+            <p>Searchable Q&amp;A map with your live mastery heat-badge on every question.</p>
+          </button>
+        </div>
+      </section>
+
+      <footer class="dash-footer">
+        <span>Note: Source PDF covers <strong>Q1–Q4</strong> and <strong>Q9–Q38</strong> (Q5–Q8 absent in source file).</span>
+        <button class="btn-text" id="resetProgressBtn">Reset All Progress</button>
+      </footer>
+    </section>
+
+    <!-- GAMEPLAY VIEW -->
+    <section id="gameView" class="view">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" id="backToDashBtn">← Dashboard</button>
+        <div class="game-meta">
+          <span class="badge" id="gameModeBadge">Mode</span>
+          <span class="badge badge-outline" id="gameTopicBadge">Topic</span>
+          <span class="q-counter" id="qCounter">1 / 10</span>
+        </div>
+        <div class="hearts-wrap" id="heartsWrap" title="Lives in current run"></div>
+      </div>
+
+      <div class="session-bar">
+        <div class="session-bar-fill" id="sessionBarFill"></div>
+      </div>
+
+      <div id="stageArea" class="stage-area"></div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="view">
+      <div class="summary-card">
+        <div class="summary-trophy" id="summaryEmoji">🏆</div>
+        <h2 id="summaryTitle">Session Complete!</h2>
+        <p class="muted" id="summarySubtitle">Great active recall session.</p>
+
+        <div class="summary-stats">
+          <div class="s-stat">
+            <span class="s-val" id="sumScore">0%</span>
+            <span class="s-lbl">Accuracy</span>
+          </div>
+          <div class="s-stat">
+            <span class="s-val" id="sumXp">+0</span>
+            <span class="s-lbl">XP Earned</span>
+          </div>
+          <div class="s-stat">
+            <span class="s-val" id="sumStreak">0</span>
+            <span class="s-lbl">Best Streak</span>
+          </div>
+        </div>
+
+        <div id="missedReviewWrap" class="missed-review hidden">
+          <h4>Review Missed Questions</h4>
+          <div id="missedReviewList" class="missed-list"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+          <button class="btn btn-danger-soft hidden" id="retryMissedBtn">Retry Missed Only</button>
+          <button class="btn btn-ghost" id="summaryDashBtn">Back to Dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHEAT SHEET VIEW -->
+    <section id="sheetView" class="view">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" id="sheetBackBtn">← Dashboard</button>
+        <div class="sheet-controls">
+          <input type="search" id="sheetSearchInput" class="search-input" placeholder="Search drug, side effect, dose, Q#..." />
+          <select id="sheetTopicFilter" class="select-input"></select>
+        </div>
+      </div>
+      <div id="sheetList" class="sheet-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
